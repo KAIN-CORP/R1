@@ -1,0 +1,33 @@
+{
+  "load_step_fa_mean_pct": 10.97,
+  "input_step_fa_mean_pct": 2.96,
+  "cap_drift_det_mean_pct": 12.24,
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "runs": [
+    {
+      "seed": 42,
+      "thresh_p99": 0.000527,
+      "load_step_fa_pct": 13.92,
+      "input_step_fa_pct": 3.8,
+      "cap_drift_det_pct": 12.66
+    },
+    {
+      "seed": 123,
+      "thresh_p99": 0.000576,
+      "load_step_fa_pct": 11.39,
+      "input_step_fa_pct": 3.8,
+      "cap_drift_det_pct": 12.66
+    },
+    {
+      "seed": 999,
+      "thresh_p99": 0.000678,
+      "load_step_fa_pct": 7.59,
+      "input_step_fa_pct": 1.27,
+      "cap_drift_det_pct": 11.39
+    }
+  ]
+}

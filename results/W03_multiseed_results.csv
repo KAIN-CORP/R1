@@ -1,0 +1,4 @@
+seed,thresh_p99,load_step_fa_pct,input_step_fa_pct,cap_drift_det_pct
+42,0.000527,13.92,3.8,12.66
+123,0.000576,11.39,3.8,12.66
+999,0.000678,7.59,1.27,11.39

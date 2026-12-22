@@ -1,0 +1,36 @@
+{
+  "nominal": {
+    "L": 0.00022,
+    "C": 0.0001,
+    "r_L": 0.08,
+    "r_C": 0.05,
+    "R_load": 10.0
+  },
+  "load_step_params": {
+    "L": 0.00022,
+    "C": 0.0001,
+    "r_L": 0.08,
+    "r_C": 0.05,
+    "R_load": 6.0
+  },
+  "cap_drift_params": {
+    "L": 0.00022,
+    "C": 7e-05,
+    "r_L": 0.08,
+    "r_C": 0.15,
+    "R_load": 10.0
+  },
+  "seeds": {
+    "train": 101,
+    "val_healthy": 202,
+    "test_load": 303,
+    "test_drift": 404,
+    "test_instep": 505
+  },
+  "noise_std": [
+    0.02,
+    0.05
+  ],
+  "n_samples": 801,
+  "dt": 5e-06
+}

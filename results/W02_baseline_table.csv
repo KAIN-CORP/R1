@@ -1,0 +1,5 @@
+model,val_rmse,load_rmse,load_fa_p99_pct,drift_rmse,drift_det_p99_pct,notes
+Nominal_WhiteBox_ODE,0.0101,0.0161,24.05,0.0186,22.78,Known buck equations only; zero learned parameters
+Pure_BlackBox_NeuralODE,0.072,0.0641,1.27,0.0598,1.27,"High val RMSE (0.0720) inflates p99 threshold, hiding drift (1.27%)"
+Residual_RK4_Raw_alpha1.0,0.0101,0.0161,24.05,0.0186,22.78,Matches nominal accuracy; load step still triggers 24.05% FA
+Residual_RK4_EMA_alpha0.25,0.0101,0.0161,92.41,0.0186,51.9,"FAILED hypothesis: EMA shrinks healthy p99 threshold, spiking load FA to 92.41%"

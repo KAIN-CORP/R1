@@ -1,0 +1,17 @@
+{
+  "alpha_1.0": {
+    "thresh_p99": 0.000301,
+    "load_fa_pct": 24.05,
+    "drift_det_pct": 22.78
+  },
+  "alpha_0.5": {
+    "thresh_p99": 0.000208,
+    "load_fa_pct": 60.76,
+    "drift_det_pct": 40.51
+  },
+  "alpha_0.25": {
+    "thresh_p99": 0.000159,
+    "load_fa_pct": 92.41,
+    "drift_det_pct": 51.9
+  }
+}

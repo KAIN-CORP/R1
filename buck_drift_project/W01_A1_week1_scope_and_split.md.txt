@@ -1,0 +1,20 @@
+# Week 1 Scope & Partner Split — Buck Drift vs. Load-Step Benchmark
+
+## 1. Locked Problem & Success Metrics
+- **System:** Averaged DC-DC buck converter (L = 220 uH, C = 100 uF, r_L = 0.08 Ohm, r_C = 0.05 Ohm, R_load = 10 Ohm nominal).
+  *(Note: **ESR**—Equivalent Series Resistance—is the tiny unwanted internal resistance inside a capacitor that causes heat and voltage jumps; for example, a healthy capacitor might have r_C = 0.05 Ohm while an aged one rises to 0.15 Ohm.)*
+- **Inputs & Sensors:** Known inputs `[v_in, duty]`, measured noisy states `[i_L, v_C]` (inductor current and capacitor voltage), sampled at `dt = 5 us` (200 kHz) over a `4 ms` window (801 samples).
+- **Goal:** Detect capacitor aging (`C` drops from 100 uF to 70 uF, `r_C` rises from 0.05 Ohm to 0.15 Ohm) without falsely alarming during a benign load change (`R_load` drops from 10 Ohm to 6 Ohm).
+- **Metrics to track:**
+  1. Validation rollout error (`W`-step normalized RMSE, where a **rollout** is predicting multiple steps forward in time from a starting state—like forecasting temperature 10 minutes ahead step by step).
+  2. False-alarm rate on the benign load-step case using a threshold set only on healthy validation data.
+  3. Detection rate on the aged-capacitor case at that same threshold.
+
+## 2. Division of Labor
+- **AIML Partner (Model, Baselines & Training):**
+  - Own the PyTorch residual ODE training loop and ablations (regularization, window length `W`).
+  - Build two fair baselines alongside the residual model: Nominal White-Box ODE and Pure Black-Box Neural ODE.
+  - Keep train/val/test trajectories strictly separated so there is no **leakage** (accidentally letting test answers or overlapping windows slip into training—like studying with tomorrow's exact exam key).
+- **Me (Physics Scenarios, Validation Checks & Notebook R1 Log):**
+  - Own circuit parameters, healthy vs. load-step vs. capacitor-drift scenarios, and sanity/mistake checks.
+  - Log every real run's numbers and assumptions into Notebook R1.

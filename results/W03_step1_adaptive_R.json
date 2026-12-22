@@ -1,0 +1,6 @@
+{
+  "thresh_p99": 0.005368,
+  "load_step_fa_pct": 0.0,
+  "input_step_fa_pct": 1.27,
+  "cap_drift_det_pct": 3.8
+}

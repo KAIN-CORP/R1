@@ -1,0 +1,16 @@
+{
+  "nominal_white_box": {
+    "val_rmse": 0.0101,
+    "load_rmse": 0.0161,
+    "load_fa_p99": 24.05,
+    "drift_rmse": 0.0186,
+    "drift_det_p99": 22.78
+  },
+  "pure_black_box_node": {
+    "val_rmse": 0.072,
+    "load_rmse": 0.0641,
+    "load_fa_p99": 1.27,
+    "drift_rmse": 0.0598,
+    "drift_det_p99": 1.27
+  }
+}

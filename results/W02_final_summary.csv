@@ -1,0 +1,7 @@
+variant,load_fa_p99_pct,drift_det_p99_pct,status
+Nominal_WhiteBox_ODE,24.05,22.78,baseline_reference
+Pure_BlackBox_NeuralODE,1.27,1.27,underfit_high_val_rmse_0.0720
+Residual_RK4_Raw_alpha1.0,24.05,22.78,starter_residual_baseline
+Residual_RK4_EMA_alpha0.25,92.41,51.9,rejected_worse_false_alarms
+Channel_iL_Only,15.19,21.52,lower_load_fa_than_vC
+Channel_vC_Only,91.14,26.58,high_load_fa_91.14pct

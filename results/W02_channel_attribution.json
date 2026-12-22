@@ -1,0 +1,10 @@
+{
+  "iL_channel_only": {
+    "load_fa_pct": 15.19,
+    "drift_det_pct": 21.52
+  },
+  "vC_channel_only": {
+    "load_fa_pct": 91.14,
+    "drift_det_pct": 26.58
+  }
+}
