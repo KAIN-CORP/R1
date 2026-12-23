@@ -1,0 +1,82 @@
+{
+  "noise_floor_norm_mse": 5.313e-05,
+  "seeds_verified_disjoint": true,
+  "R_est_steady_state_ohm": {
+    "train": 8.8533,
+    "val_healthy": 9.3315,
+    "test_load": 5.9968,
+    "test_instep": 8.2817,
+    "test_drift": 9.5144
+  },
+  "R_est_charge_balance_ohm": {
+    "train": 9.9862,
+    "val_healthy": 9.98,
+    "test_load": 5.9869,
+    "test_instep": 9.9714,
+    "test_drift": 10.7798
+  },
+  "true_R_load_ohm": {
+    "train": 10.0,
+    "val_healthy": 10.0,
+    "test_load": 6.0,
+    "test_instep": 10.0,
+    "test_drift": 10.0
+  },
+  "physics_only_naive_R": {
+    "all_windows": {
+      "thresh_p99": 0.005368,
+      "ratio_to_noise_floor": 101.05,
+      "load_step_fa_pct": 0.0,
+      "input_step_fa_pct": 1.27,
+      "cap_drift_det_pct": 3.8
+    },
+    "transient_0_to_1p5ms": {
+      "thresh_p99": 0.006236,
+      "ratio_to_noise_floor": 117.38,
+      "load_step_fa_pct": 0.0,
+      "input_step_fa_pct": 0.0,
+      "cap_drift_det_pct": 10.0
+    },
+    "val_max": 0.006749,
+    "load_max": 0.004081,
+    "drift_max": 0.013979
+  },
+  "physics_only_steady_state_R": {
+    "all_windows": {
+      "thresh_p99": 0.000301,
+      "ratio_to_noise_floor": 5.66,
+      "load_step_fa_pct": 3.8,
+      "input_step_fa_pct": 7.59,
+      "cap_drift_det_pct": 25.32
+    },
+    "transient_0_to_1p5ms": {
+      "thresh_p99": 0.000202,
+      "ratio_to_noise_floor": 3.81,
+      "load_step_fa_pct": 13.33,
+      "input_step_fa_pct": 6.67,
+      "cap_drift_det_pct": 66.67
+    },
+    "val_max": 0.000325,
+    "load_max": 0.000591,
+    "drift_max": 0.003507
+  },
+  "physics_only_charge_balance_R": {
+    "all_windows": {
+      "thresh_p99": 0.000302,
+      "ratio_to_noise_floor": 5.68,
+      "load_step_fa_pct": 3.8,
+      "input_step_fa_pct": 6.33,
+      "cap_drift_det_pct": 22.78
+    },
+    "transient_0_to_1p5ms": {
+      "thresh_p99": 0.000215,
+      "ratio_to_noise_floor": 4.05,
+      "load_step_fa_pct": 10.0,
+      "input_step_fa_pct": 3.33,
+      "cap_drift_det_pct": 66.67
+    },
+    "val_max": 0.00033,
+    "load_max": 0.000589,
+    "drift_max": 0.003334
+  }
+}

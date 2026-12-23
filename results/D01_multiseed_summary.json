@@ -1,0 +1,66 @@
+{
+  "method": "HybridResidualNet_ChargeBalance_R_est",
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "all_windows": {
+    "load_fa_mean_pct": 3.8,
+    "load_fa_std_pct": 0.0,
+    "instep_fa_mean_pct": 6.33,
+    "drift_det_mean_pct": 22.78,
+    "drift_det_std_pct": 0.0
+  },
+  "transient_0_to_1p5ms": {
+    "load_fa_mean_pct": 13.33,
+    "load_fa_std_pct": 0.0,
+    "instep_fa_mean_pct": 3.33,
+    "drift_det_mean_pct": 63.33,
+    "drift_det_std_pct": 0.0
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "thresh_p99_all": 0.000308,
+      "load_fa_all_pct": 3.8,
+      "instep_fa_all_pct": 6.33,
+      "drift_det_all_pct": 22.78,
+      "thresh_p99_tr": 0.000217,
+      "load_fa_tr_pct": 13.33,
+      "instep_fa_tr_pct": 3.33,
+      "drift_det_tr_pct": 63.33,
+      "val_max": 0.000311,
+      "load_max": 0.000557,
+      "drift_max": 0.003339
+    },
+    {
+      "seed": 123,
+      "thresh_p99_all": 0.000307,
+      "load_fa_all_pct": 3.8,
+      "instep_fa_all_pct": 6.33,
+      "drift_det_all_pct": 22.78,
+      "thresh_p99_tr": 0.000215,
+      "load_fa_tr_pct": 13.33,
+      "instep_fa_tr_pct": 3.33,
+      "drift_det_tr_pct": 63.33,
+      "val_max": 0.00031,
+      "load_max": 0.000551,
+      "drift_max": 0.003392
+    },
+    {
+      "seed": 999,
+      "thresh_p99_all": 0.000307,
+      "load_fa_all_pct": 3.8,
+      "instep_fa_all_pct": 6.33,
+      "drift_det_all_pct": 22.78,
+      "thresh_p99_tr": 0.000222,
+      "load_fa_tr_pct": 13.33,
+      "instep_fa_tr_pct": 3.33,
+      "drift_det_tr_pct": 63.33,
+      "val_max": 0.000312,
+      "load_max": 0.000552,
+      "drift_max": 0.00331
+    }
+  ]
+}

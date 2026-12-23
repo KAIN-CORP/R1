@@ -1,0 +1,4 @@
+seed,val_mean_mse,thresh_p99,load_fa_all_pct,drift_det_all_pct,load_fa_tr_pct,drift_det_tr_pct
+42,0.064815,1.912147,1.27,1.27,3.33,3.33
+123,0.061869,1.882431,1.27,1.27,3.33,3.33
+999,0.073781,2.1854,1.27,1.27,3.33,3.33

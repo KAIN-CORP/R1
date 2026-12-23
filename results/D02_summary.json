@@ -1,0 +1,107 @@
+{
+  "part1_multinoise_and_midstep": {
+    "n_val_healthy_seeds": 5,
+    "n_test_seeds_per_scenario": 10,
+    "thresh_traj_tr_mean_p99": 0.000105,
+    "thresh_traj_max_p99": 0.000639,
+    "traj_tr_mean_score": {
+      "healthy_fa_pct": 30.0,
+      "load_step_fa_pct": 30.0,
+      "mid_step_fa_pct": 30.0,
+      "cap_drift_det_pct": 100.0,
+      "auc_drift_vs_load": 1.0,
+      "auc_drift_vs_midstep": 1.0,
+      "mean_scores": {
+        "healthy": 0.000108,
+        "load_step": 0.000108,
+        "mid_step": 0.000108,
+        "cap_drift": 0.000701
+      }
+    },
+    "traj_max_window_score": {
+      "healthy_fa_pct": 30.0,
+      "load_step_fa_pct": 30.0,
+      "mid_step_fa_pct": 30.0,
+      "cap_drift_det_pct": 100.0,
+      "auc_drift_vs_load": 1.0,
+      "auc_drift_vs_midstep": 1.0
+    }
+  },
+  "part2_physics_id": {
+    "val_healthy": {
+      "R_fit_ohm": 10.01,
+      "C_fit_uF": 99.99,
+      "rC_fit_ohm": 0.0505,
+      "fit_rmse": 0.00734
+    },
+    "test_load": {
+      "R_fit_ohm": 6.0,
+      "C_fit_uF": 99.99,
+      "rC_fit_ohm": 0.0506,
+      "fit_rmse": 0.007028
+    },
+    "test_instep": {
+      "R_fit_ohm": 10.0,
+      "C_fit_uF": 100.02,
+      "rC_fit_ohm": 0.0501,
+      "fit_rmse": 0.00769
+    },
+    "test_drift": {
+      "R_fit_ohm": 10.005,
+      "C_fit_uF": 70.03,
+      "rC_fit_ohm": 0.1501,
+      "fit_rmse": 0.007437
+    }
+  },
+  "part3_nonideal_residual_ode": {
+    "unmodeled_healthy_physics": {
+      "diode_vf_V": 0.7,
+      "l_sat_k": 0.08
+    },
+    "whitebox_ode": {
+      "val_mean_mse": 0.160733,
+      "thresh_p99": 5.328211,
+      "load_fa_all_pct": 2.53,
+      "drift_det_all_pct": 0.0,
+      "drift_det_tr_pct": 0.0
+    },
+    "hybrid_residual_3seed": {
+      "val_mean_mse_mean": 0.066822,
+      "load_fa_all_mean_pct": 1.27,
+      "load_fa_all_std_pct": 0.0,
+      "drift_det_all_mean_pct": 1.27,
+      "drift_det_all_std_pct": 0.0,
+      "drift_det_tr_mean_pct": 3.33,
+      "drift_det_tr_std_pct": 0.0,
+      "runs": [
+        {
+          "seed": 42,
+          "val_mean_mse": 0.064815,
+          "thresh_p99": 1.912147,
+          "load_fa_all_pct": 1.27,
+          "drift_det_all_pct": 1.27,
+          "load_fa_tr_pct": 3.33,
+          "drift_det_tr_pct": 3.33
+        },
+        {
+          "seed": 123,
+          "val_mean_mse": 0.061869,
+          "thresh_p99": 1.882431,
+          "load_fa_all_pct": 1.27,
+          "drift_det_all_pct": 1.27,
+          "load_fa_tr_pct": 3.33,
+          "drift_det_tr_pct": 3.33
+        },
+        {
+          "seed": 999,
+          "val_mean_mse": 0.073781,
+          "thresh_p99": 2.1854,
+          "load_fa_all_pct": 1.27,
+          "drift_det_all_pct": 1.27,
+          "load_fa_tr_pct": 3.33,
+          "drift_det_tr_pct": 3.33
+        }
+      ]
+    }
+  }
+}

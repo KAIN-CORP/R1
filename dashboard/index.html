@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buck Converter Research Dashboard — D:\KAIN CORP\R1</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">R1</div>
+        <div>
+          <h1>Buck Drift Lab</h1>
+          <span>D:\KAIN CORP\R1</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="active" data-tab="overview">Overview &amp; KPIs</button>
+        <button data-tab="daily">Daily Done &amp; Trackers</button>
+        <button data-tab="simulation">Live Circuit Simulation</button>
+        <button data-tab="files">Files &amp; Results</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><span class="dot-live"></span><strong>Live Local API</strong></div>
+        <div style="margin-top:4px;">Auto-reads directly from <span class="mono">Daily_works/</span>, <span class="mono">results/</span>, and <span class="mono">notebook_inbox/</span>.</div>
+        <div id="sync-time" style="margin-top:6px; color:#6ee7b7;">Loading...</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 id="project-title">Buck Converter Research Command Center</h2>
+          <p id="project-subtitle">Separating Capacitor Aging from Benign Load Shifts • Physics-Informed Residual Neural ODEs</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="refresh-btn">Refresh Live Data</button>
+          <button class="btn btn-primary" data-jump="simulation">Open Simulator</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>
+              <span>Method Comparison (Zero-Leakage, p99 from val seed 202)</span>
+              <span class="badge badge-green">Verified</span>
+            </h3>
+            <p class="card-muted">Load-Step False Alarms (lower is better) vs. Capacitor-Drift Detection (higher is better).</p>
+            <svg class="chart" id="chart-methods" viewBox="0 0 540 245"></svg>
+            <div class="legend">
+              <span><i class="swatch" style="background:#f87171;"></i> Load-Step FA % (lower better)</span>
+              <span><i class="swatch" style="background:#38bdf8;"></i> Cap-Drift Det % ALL</span>
+              <span><i class="swatch" style="background:#34d399;"></i> Cap-Drift Det % TR (0–1.5 ms)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>
+              <span>Physics-ID Recovery on Fixed W2 Splits</span>
+              <span class="badge badge-green">Breakthrough</span>
+            </h3>
+            <p class="card-muted">True vs. recovered (R_load, C, r_C) using bounded nonlinear least squares.</p>
+            <div id="physics-id-table"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>
+              <span>Non-Ideal Converter (V_f = 0.7 V, L_sat = 0.08)</span>
+              <span class="badge badge-amber">Promising</span>
+            </h3>
+            <p class="card-muted">3-seed HybridResidualNet (42, 123, 999) cuts healthy val MSE by 58.4% vs. White-Box ODE.</p>
+            <svg class="chart" id="chart-nonideal" viewBox="0 0 540 190"></svg>
+          </div>
+
+          <div class="card">
+            <h3>
+              <span>Master Word Log &amp; Tomorrow's Queue</span>
+              <span class="badge badge-blue">9 AM Auto</span>
+            </h3>
+            <div id="docx-status" style="margin-bottom:12px; font-size:12.5px;"></div>
+            <div id="next-actions-preview" class="md-box" style="max-height:170px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DAILY DONE & TRACKERS -->
+      <section class="tab-panel" id="tab-daily">
+        <div class="card">
+          <h3>
+            <span>Daily Hours &amp; Cycles Log</span>
+            <span class="badge badge-blue">hours_log.csv</span>
+          </h3>
+          <div id="hours-table"></div>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span>Research Trackers (<span class="mono">Daily_works/</span>)</span>
+            <span class="badge badge-green">Live</span>
+          </h3>
+          <div class="pill-tabs" id="tracker-pills"></div>
+          <div class="md-box" id="tracker-content">Select a tracker...</div>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span>Notebook Inbox Notes (<span class="mono">notebook_inbox/</span>)</span>
+            <span class="badge badge-blue" id="inbox-count">0 notes</span>
+          </h3>
+          <div class="pill-tabs" id="inbox-pills"></div>
+          <div class="md-box" id="inbox-content">Select a note...</div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIVE CIRCUIT SIMULATION -->
+      <section class="tab-panel" id="tab-simulation">
+        <div class="sim-layout">
+          <div class="card">
+            <h3>Circuit Controls</h3>
+            <p class="card-muted">Real-time RK4 simulation in your browser (<span class="mono">dt = 5 µs, 4 ms</span>).</p>
+
+            <div class="preset-row">
+              <button class="pill active" data-preset="drift">Aged Cap (C=70, rC=0.15)</button>
+              <button class="pill" data-preset="load">Load Step (R=6 Ω)</button>
+              <button class="pill" data-preset="midstep">Mid-Step (10→6 Ω)</button>
+              <button class="pill" data-preset="healthy">Healthy Nom.</button>
+              <button class="pill" data-preset="nonideal">Non-Ideal (Vf=0.7V)</button>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><span>Capacitance C (µF)</span><span id="val-C">70 µF</span></div>
+              <input type="range" id="sim-C" min="40" max="130" step="1" value="70" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><span>ESR r_C (Ω)</span><span id="val-rC">0.150 Ω</span></div>
+              <input type="range" id="sim-rC" min="0.01" max="0.35" step="0.005" value="0.15" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><span>Load R_load (Ω)</span><span id="val-R">10.0 Ω</span></div>
+              <input type="range" id="sim-R" min="3.5" max="20" step="0.1" value="10.0" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><span>Diode drop V_f (V)</span><span id="val-Vf">0.00 V</span></div>
+              <input type="range" id="sim-Vf" min="0" max="1.2" step="0.05" value="0.0" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><span>Inductor Sat. k</span><span id="val-k">0.00</span></div>
+              <input type="range" id="sim-k" min="0" max="0.15" step="0.01" value="0.0" />
+            </div>
+
+            <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; cursor:pointer; margin-top:8px;">
+              <input type="checkbox" id="sim-midstep" />
+              <span>Apply mid-trajectory load step (R → 6 Ω at t = 2 ms)</span>
+            </label>
+          </div>
+
+          <div>
+            <div class="sim-readout">
+              <div class="mini-kpi">
+                <div class="k">Charge-Balance R_est</div>
+                <div class="v" id="sim-rest">--</div>
+              </div>
+              <div class="mini-kpi">
+                <div class="k">Transient Error (0–1.5 ms)</div>
+                <div class="v" id="sim-tr-err">--</div>
+              </div>
+              <div class="mini-kpi">
+                <div class="k">Diagnosis</div>
+                <div class="v" id="sim-verdict" style="font-size:14px;">--</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Capacitor Voltage v_C(t) — Healthy vs. Active Scenario</h3>
+              <svg class="chart" id="chart-vC" viewBox="0 0 680 190"></svg>
+              <div class="legend">
+                <span><i class="swatch" style="background:#64748b;"></i> Healthy Nominal (100 µF, 0.05 Ω, 10 Ω)</span>
+                <span><i class="swatch" style="background:#38bdf8;"></i> Active Scenario</span>
+                <span style="color:#fbbf24;">Shaded region: 0–1.5 ms transient observability window</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Inductor Current i_L(t) &amp; Normalized Residual MSE</h3>
+              <svg class="chart" id="chart-iL" viewBox="0 0 680 175"></svg>
+              <div style="height:10px;"></div>
+              <svg class="chart" id="chart-err" viewBox="0 0 680 140"></svg>
+              <div class="legend">
+                <span><i class="swatch" style="background:#34d399;"></i> Active i_L(t) (A)</span>
+                <span><i class="swatch" style="background:#f87171;"></i> Physics Residual Error (vs. Charge-Balance Nominal ODE)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FILES & RESULTS -->
+      <section class="tab-panel" id="tab-files">
+        <div class="files-layout">
+          <div class="card">
+            <h3>
+              <span>Project Files</span>
+              <span class="badge badge-blue" id="files-count">0</span>
+            </h3>
+            <input class="search-input" id="file-search" placeholder="Filter files (e.g. D02, .json, .md, src/)..." />
+            <div class="file-list" id="file-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>
+              <span id="viewer-title" class="mono">Select a file</span>
+              <span id="viewer-meta" class="badge badge-blue">preview</span>
+            </h3>
+            <div class="md-box mono" id="viewer-body" style="max-height:580px; font-size:12px;">Click any file on the left to inspect its live contents from D:\KAIN CORP\R1.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
